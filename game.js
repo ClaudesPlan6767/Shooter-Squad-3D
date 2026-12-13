@@ -1,9 +1,13 @@
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-
+import { VRButton } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/webxr/VRButton.js';
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x87a9c2); scene.fog=new THREE.Fog(0x87a9c2,35,95);
 const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,150);
-const renderer=new THREE.WebGLRenderer({antialias:true}); renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.setSize(innerWidth,innerHeight); renderer.shadowMap.enabled=true; document.body.appendChild(renderer.domElement);
+if (!renderer.xr.isPresenting) {
+ camera.position.copy(player.pos);
+ camera.rotation.order='YXZ';
+ camera.rotation.set(player.pitch,player.yaw,0);
+}
 scene.add(new THREE.HemisphereLight(0xddeeff,0x394454,2));
 const sun=new THREE.DirectionalLight(0xffffff,2.2); sun.position.set(-15,30,12); sun.castShadow=true; scene.add(sun);
 const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.85});
@@ -67,5 +71,11 @@ let mx=(keys.KeyD?1:0)-(keys.KeyA?1:0),mz=(keys.KeyS?1:0)-(keys.KeyW?1:0),jump=!
  if(offline){for(const t of targets){t.dir+=Math.sin(performance.now()*.0005+t.dir)*dt*.4;t.obj.position.x+=Math.cos(t.dir)*dt*1.2;t.obj.position.z+=Math.sin(t.dir)*dt*1.2}}
  $('hp').textContent=player.hp;
 }
-let last=performance.now();function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.04);last=now;update(dt);renderer.render(scene,camera)}requestAnimationFrame(loop);
+let last=performance.now();
+renderer.setAnimationLoop((now)=>{
+ const dt=Math.min((now-last)/1000,.04);
+ last=now;
+ update(dt);
+ renderer.render(scene,camera);
+});
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
