@@ -60,5 +60,5 @@ function update(dt){if(!active)return;
  if(offline){for(const t of targets){t.dir+=Math.sin(performance.now()*.0005+t.dir)*dt*.4;t.obj.position.x+=Math.cos(t.dir)*dt*1.2;t.obj.position.z+=Math.sin(t.dir)*dt*1.2}}
  $('hp').textContent=player.hp;
 }
-let prevMenu=false,last=performance.now();function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.04);last=now;update(dt);renderer.render(scene,camera)}requestAnimationFrame(loop);
+let last=performance.now();function loop(now){requestAnimationFrame(loop);const dt=Math.min((now-last)/1000,.04);last=now;update(dt);renderer.render(scene,camera)}requestAnimationFrame(loop);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
