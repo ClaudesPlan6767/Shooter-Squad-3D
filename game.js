@@ -3,11 +3,8 @@ import { VRButton } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/js
 const $=id=>document.getElementById(id);
 const scene=new THREE.Scene(); scene.background=new THREE.Color(0x87a9c2); scene.fog=new THREE.Fog(0x87a9c2,35,95);
 const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,.1,150);
-if (!renderer.xr.isPresenting) {
- camera.position.copy(player.pos);
- camera.rotation.order='YXZ';
- camera.rotation.set(player.pitch,player.yaw,0);
-}
+
+
 scene.add(new THREE.HemisphereLight(0xddeeff,0x394454,2));
 const sun=new THREE.DirectionalLight(0xffffff,2.2); sun.position.set(-15,30,12); sun.castShadow=true; scene.add(sun);
 const mat=(c)=>new THREE.MeshStandardMaterial({color:c,roughness:.85});
