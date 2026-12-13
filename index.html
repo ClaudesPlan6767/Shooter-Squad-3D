@@ -47,5 +47,12 @@ button:hover{background:#2496e3}.secondary{background:#34465a}
  <div id="stats">HP <b id="hp">100</b><br>ELIMS <b id="kills">0</b><br>PLAYERS <b id="players">1</b></div>
  <div id="feed"></div><div id="hint">WASD / Xbox left stick · Mouse / right stick aim · Click / RT fire</div>
 </div>
-<script type="module" src="./game.js"></script>
+<script type="module">
+import("./game.js").catch(error => {
+  document.body.innerHTML +=
+    "<pre style='color:white;background:#900;padding:20px'>" +
+    "GAME ERROR: " + error.stack +
+    "</pre>";
+});
+</script>
 </body></html>
