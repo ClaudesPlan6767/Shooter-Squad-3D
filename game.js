@@ -48,7 +48,14 @@ function shoot(){const now=performance.now();if(now-lastShot<180)return;lastShot
 function getPad(){const pads=navigator.getGamepads?.()||[];for(const p of pads)if(p?.connected){gamepadIndex=p.index;return p}return null}
 function axis(v,dead=.16){return Math.abs(v)<dead?0:(Math.abs(v)-dead)/(1-dead)*Math.sign(v)}
 function update(dt){if(!active)return;
- const pad=getPad();let mx=(keys.KeyD?1:0)-(keys.KeyA?1:0),mz=(keys.KeyS?1:0)-(keys.KeyW?1:0),jump=!!keys.Space,fire=false;
+ const pad=getPad();
+const debug=document.getElementById('status');
+if(debug){
+ debug.textContent=pad
+ ? `CONTROLLER CONNECTED | AXES: ${Array.from(pad.axes).map(v=>v.toFixed(2)).join(', ')} | A: ${!!pad.buttons[0]?.pressed}`
+ : 'NO CONTROLLER DETECTED';
+}
+let mx=(keys.KeyD?1:0)-(keys.KeyA?1:0),mz=(keys.KeyS?1:0)-(keys.KeyW?1:0),jump=!!keys.Space,fire=false;
  if(pad){mx=axis(pad.axes[0]||0);mz=axis(pad.axes[1]||0);player.yaw-=axis(pad.axes[2]||0)*dt*2.5;player.pitch-=axis(pad.axes[3]||0)*dt*2.1;player.pitch=Math.max(-1.45,Math.min(1.45,player.pitch));fire=!!pad.buttons[7]?.pressed;jump=!!pad.buttons[0]?.pressed;if(pad.buttons[9]?.pressed&&!prevMenu){pause()}prevMenu=!!pad.buttons[9]?.pressed}
  const fwd=new THREE.Vector3(-Math.sin(player.yaw),0,-Math.cos(player.yaw)),right=new THREE.Vector3(Math.cos(player.yaw),0,-Math.sin(player.yaw));
  const move=fwd.multiplyScalar(-mz).add(right.multiplyScalar(mx));if(move.length()>1)move.normalize();
